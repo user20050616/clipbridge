@@ -1,0 +1,163 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f6f8">
+  <title>ClipBridge</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">CB</span>
+      <strong data-i18n="brand">ClipBridge</strong>
+    </div>
+    <div class="topbar-right">
+      <button id="langBtn" class="ghost lang-btn">EN</button>
+      <div id="status" class="status"></div>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="home">
+      <div class="panel home-card">
+        <h1 data-i18n="homeTitle">局域网设备桥</h1>
+        <button id="createBtn" class="primary" data-i18n="createRoom">创建房间</button>
+      </div>
+      <div class="panel home-card">
+        <h2 data-i18n="joinTitle">加入房间</h2>
+        <input id="joinCode" data-i18n-placeholder="joinCodePlaceholder" placeholder="6 位房间码" inputmode="numeric" maxlength="6">
+        <details class="settings-group" style="margin-top:10px">
+          <summary data-i18n="advancedLink">粘贴完整链接</summary>
+          <div class="settings-body">
+            <input id="joinUrl" data-i18n-placeholder="advancedLinkPlaceholder" placeholder="http://.../r/xxxx?code=...">
+          </div>
+        </details>
+        <button id="joinBtn" class="primary" style="margin-top:10px" data-i18n="join">加入</button>
+      </div>
+    </section>
+
+    <section id="room" class="room hidden">
+      <div class="room-head">
+        <div class="room-meta">
+          <div>
+            <span class="label" data-i18n="roomLabel">房间</span>
+            <strong id="roomCode">------</strong>
+          </div>
+          <div>
+            <span class="label" data-i18n="deviceLabel">设备</span>
+            <input id="deviceName" maxlength="20">
+          </div>
+          <div class="address-box">
+            <span class="label" data-i18n="addressLabel">地址</span>
+            <select id="addressSelect" aria-label="地址"></select>
+            <code id="roomUrl"></code>
+          </div>
+        </div>
+        <div class="room-actions">
+          <button id="newRoomBtn" class="ghost" data-i18n="newRoom">新房间</button>
+          <button id="qrBtn" class="ghost" data-i18n="qrCode">二维码</button>
+          <button id="copyUrlBtn" class="ghost" data-i18n="copyShortLink">复制短链接</button>
+          <button id="clearBtn" class="ghost danger" data-i18n="clear">清空</button>
+        </div>
+      </div>
+
+      <div id="qrWrap" class="qr-wrap hidden">
+        <img id="qrImg" alt="QR">
+        <div><button id="qrClose" class="ghost" data-i18n="close">关闭</button></div>
+      </div>
+
+      <div class="workspace">
+        <section class="panel compose">
+          <textarea id="input" data-i18n-placeholder="inputPlaceholder" placeholder="输入内容"></textarea>
+          <div class="compose-row">
+            <label class="file-btn">
+              <span data-i18n="upload">上传</span>
+              <input id="fileInput" type="file" hidden>
+            </label>
+            <button id="sendBtn" class="primary" data-i18n="send">发送</button>
+          </div>
+          <div id="preview" class="preview hidden"></div>
+        </section>
+
+        <section class="panel history">
+          <div class="panel-head">
+            <h2 data-i18n="recent">最近内容</h2>
+            <span id="clipCount"></span>
+          </div>
+          <div id="clips" class="clips"></div>
+        </section>
+
+        <aside class="panel side">
+          <h2 data-i18n="actions">动作</h2>
+          <div id="localActions" class="action-grid">
+            <button data-action="extract_urls" data-i18n="extractUrls">提取链接</button>
+            <button data-action="trim" data-i18n="trim">去空行</button>
+            <button data-action="upper" data-i18n="upper">转大写</button>
+            <button data-action="lower" data-i18n="lower">转小写</button>
+          </div>
+
+          <div class="ai-title" data-i18n="aiActions">AI 动作</div>
+          <div id="aiActions" class="action-grid">
+            <button data-action="ocr" data-i18n="ocr">OCR</button>
+            <button data-action="translate_zh" data-i18n="translateZh">译中文</button>
+            <button data-action="translate_en" data-i18n="translateEn">译英文</button>
+            <button data-action="format" data-i18n="format">格式化</button>
+            <button data-action="summary" data-i18n="summary">摘要</button>
+            <button data-action="markdown" data-i18n="markdown">转 Markdown</button>
+            <button data-action="explain" data-i18n="explain">解释</button>
+          </div>
+
+          <div id="aiStatus" class="ai-status"></div>
+
+          <details class="settings-group">
+            <summary data-i18n="aiSettings">AI 设置</summary>
+            <div class="settings-body">
+              <span class="label" data-i18n="apiAddress">API 地址</span>
+              <select id="aiProvider"></select>
+              <div id="aiBaseUrlWrap" class="hidden">
+                <span class="label" data-i18n="customAddress">自定义地址</span>
+                <input id="aiBaseUrl" placeholder="https://api.example.com/v1">
+              </div>
+              <span class="label" data-i18n="model">模型</span>
+              <select id="aiModelSelect" disabled>
+                <option data-i18n="selectApiAddress">请选择 API 地址</option>
+              </select>
+              <div id="aiModelCustomWrap" class="hidden">
+                <span class="label" data-i18n="customModel">自定义模型</span>
+                <input id="aiModel" placeholder="model-name">
+              </div>
+              <span class="label" data-i18n="apiKey">API Key</span>
+              <input id="aiKey" type="password" autocomplete="new-password" spellcheck="false">
+              <div class="compose-row">
+                <button id="saveAiBtn" class="primary" data-i18n="save">保存</button>
+                <button id="clearAiBtn" class="ghost danger" data-i18n="clearKey">清除</button>
+              </div>
+              <div id="aiSettingsStatus" class="ai-status"></div>
+            </div>
+          </details>
+
+          <details class="settings-group">
+            <summary data-i18n="agentSettings">编程智能体设置</summary>
+            <div class="settings-body">
+              <div class="ai-status" id="agentConfigHint" data-i18n="agentConfigHint">每台电脑使用自己电脑上的项目路径</div>
+              <pre id="agentConfig"></pre>
+              <button id="copyAgentConfigBtn" class="ghost" data-i18n="copyConfig">复制配置</button>
+            </div>
+          </details>
+
+          <h2 data-i18n="result">结果</h2>
+          <pre id="resultText"></pre>
+          <button id="copyResultBtn" class="ghost" data-i18n="copyResult">复制结果</button>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <script src="/i18n.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

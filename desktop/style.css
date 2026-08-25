@@ -1,0 +1,129 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: #f4f6f8;
+  color: #182230;
+}
+
+.topbar {
+  height: 52px;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  background: #fff;
+  border-bottom: 1px solid #d7dde5;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+}
+
+.logo {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  background: #0f9d6e;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+main {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+label {
+  font-size: 13px;
+  color: #667085;
+}
+
+label.check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #182230;
+}
+
+input[type="text"],
+input:not([type]) {
+  width: 100%;
+  border: 1px solid #d7dde5;
+  border-radius: 6px;
+  padding: 9px 11px;
+  outline: none;
+}
+
+input:focus {
+  border-color: #0f9d6e;
+  box-shadow: 0 0 0 3px rgba(15, 157, 110, 0.12);
+}
+
+button {
+  border: 1px solid #d7dde5;
+  background: #fff;
+  color: #182230;
+  border-radius: 6px;
+  padding: 9px 13px;
+  cursor: pointer;
+  min-height: 36px;
+}
+
+button.primary {
+  background: #0f9d6e;
+  border-color: #0f9d6e;
+  color: #fff;
+  font-weight: 600;
+}
+
+button.ghost {
+  background: transparent;
+}
+
+button.danger {
+  color: #d92d20;
+  border-color: #f4b5b0;
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+}
+
+.row button {
+  flex: 1;
+}
+
+.status {
+  font-size: 14px;
+  color: #667085;
+}
+
+.status.online {
+  color: #0f9d6e;
+}
+
+.last-received {
+  border: 1px solid #d7dde5;
+  border-radius: 6px;
+  padding: 10px;
+  background: #fff;
+  font-size: 13px;
+  word-break: break-word;
+}
+
+.hidden {
+  display: none !important;
+}

@@ -1,0 +1,71 @@
+{
+  "name": "clipbridge",
+  "version": "0.1.0",
+  "description": "LAN-first clipboard bridge with AI actions: copy on one device, use on another.",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "desktop": "electron desktop/main.cjs",
+    "mcp": "node mcp/server.js",
+    "check": "node --check server.js && node --check mcp/server.js && node --check public/app.js && node --check desktop/main.cjs",
+    "dist": "electron-builder --win portable"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.30.0",
+    "express": "^4.21.2",
+    "qrcode": "^1.5.4",
+    "ws": "^8.18.0",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "electron": "^43.4.0",
+    "electron-builder": "^26.15.3"
+  },
+  "license": "MIT",
+  "keywords": [
+    "clipboard",
+    "lan",
+    "offline",
+    "file-transfer",
+    "mcp",
+    "pwa",
+    "electron",
+    "clipbridge"
+  ],
+  "author": "ClipBridge contributors",
+  "build": {
+    "appId": "com.clipbridge.desktop",
+    "productName": "ClipBridge",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "desktop/**/*",
+      "server.js",
+      "public/**/*",
+      "mcp/**/*",
+      "package.json",
+      "README.md",
+      "README.zh-CN.md",
+      "LICENSE"
+    ],
+    "electronDist": "node_modules/electron/dist",
+    "electronVersion": "43.4.0",
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "ClipBridge-${version}-portable.exe"
+    }
+  }
+}

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ClipBridge Desktop</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">CB</span>
+      <strong>ClipBridge Desktop</strong>
+    </div>
+  </header>
+
+  <main>
+    <div id="status" class="status">未连接</div>
+
+    <label for="roomUrl">房间链接</label>
+    <input id="roomUrl" placeholder="http://127.0.0.1:8787/r/xxxx?code=xxxxxx">
+
+    <button id="pairBtn" class="primary">配对</button>
+
+    <label class="check">
+      <input id="autoApply" type="checkbox" checked>
+      自动写入剪贴板
+    </label>
+
+    <div class="row">
+      <button id="openWebBtn" class="ghost">打开网页版</button>
+      <button id="unpairBtn" class="ghost danger hidden">解除配对</button>
+    </div>
+
+    <div id="lastReceived" class="last-received hidden"></div>
+  </main>
+
+  <script src="./renderer.js"></script>
+</body>
+</html>
