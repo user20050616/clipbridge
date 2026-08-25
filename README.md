@@ -127,7 +127,6 @@ AI_MODEL=gpt-4o-mini
 npm start
 ```
 
-The API key stays on the server and is never sent to the browser.
 
 ## Architecture
 
